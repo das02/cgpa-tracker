@@ -69,6 +69,12 @@ def calculate_gpa(courses):
     gpa = total_grade_point / total_credit
     return round(gpa, 2)
 
+def calculate_cgpa(semesters):
+    all_courses = []
+    for semester_courses in semesters.values():
+        all_courses.extend(semester_courses)
+    return calculate_gpa(all_courses)
+
 def show_report(courses):
     print(f"{'Course Name':<25}{'Credits':>8}{'Score':>7}{'Grade':>7}{'Point':>8}")
     print("-" * 55)
@@ -88,6 +94,7 @@ def main():
     for name, courses in semesters.items():
         print(f"\n=== {name} ===")
         show_report(courses)
+    print(f"\n=== Overall === CGPA : {calculate_cgpa(semesters):.2f}")
 
 main()
 
