@@ -75,6 +75,18 @@ def calculate_cgpa(semesters):
         all_courses.extend(semester_courses)
     return calculate_gpa(all_courses)
 
+def get_class(cgpa):
+    if cgpa >= 3.6:
+        return "First Class"
+    elif cgpa >= 3.0:
+        return "Second Class Upper"
+    elif cgpa >= 2.5:
+        return "Second Class Lower"
+    elif cgpa >= 2.0:
+        return "Third Class"
+    elif cgpa >= 1.0:
+        return "Pass"
+    
 def show_report(courses):
     print(f"{'Course Name':<25}{'Credits':>8}{'Score':>7}{'Grade':>7}{'Point':>8}")
     print("-" * 55)
@@ -94,7 +106,10 @@ def main():
     for name, courses in semesters.items():
         print(f"\n=== {name} ===")
         show_report(courses)
-    print(f"\n=== Overall === CGPA : {calculate_cgpa(semesters):.2f}")
+    cgpa = calculate_cgpa(semesters)
+    print("\n=== Overall ===")
+    print(f"CGPA : {cgpa:.2f}")
+    print(f"Class: {get_class(cgpa)}")
 
 main()
 
