@@ -75,6 +75,17 @@ def calculate_cgpa(semesters):
         all_courses.extend(semester_courses)
     return calculate_gpa(all_courses)
 
+def calculate_cwa(courses):
+    total_credit = 0
+    total_weighted_score = 0
+    for course in courses:
+        total_credit += course["Course Credit"]
+        total_weighted_score += course["Score"] * course["Course Credit"]
+    if total_credit == 0:
+        return 0.00
+    cwa = total_weighted_score / total_credit
+    return round(cwa, 2)
+
 def get_class(cgpa):
     if cgpa >= 3.6:
         return "First Class"
