@@ -69,11 +69,14 @@ def calculate_gpa(courses):
     gpa = total_grade_point / total_credit
     return round(gpa, 2)
 
-def calculate_cgpa(semesters):
+def flatten_courses(semesters):
     all_courses = []
     for semester_courses in semesters.values():
         all_courses.extend(semester_courses)
-    return calculate_gpa(all_courses)
+    return all_courses
+
+def calculate_cgpa(semesters):
+    return calculate_gpa(flatten_courses(semesters))
 
 def calculate_cwa(courses):
     total_credit = 0
@@ -121,6 +124,7 @@ def main():
     print("\n=== Overall ===")
     print(f"CGPA : {cgpa:.2f}")
     print(f"Class: {get_class(cgpa)}")
+
 
 main()
 
