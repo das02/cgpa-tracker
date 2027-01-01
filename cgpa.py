@@ -101,6 +101,18 @@ def get_class(cgpa):
     elif cgpa >= 1.0:
         return "Pass"
     
+def get_cwa_class(cwa):
+    if 80 <= cwa <= 100:
+        return "First Class"
+    elif 70 <= cwa <= 79.99:
+        return "Second Class Upper"
+    elif 60 <= cwa <= 69.99:
+        return "Second Class Lower"
+    elif 50 <= cwa <= 59.99:
+        return "Pass"
+    elif cwa < 50:
+        return "Fail"
+    
 def show_report(courses):
     print(f"{'Course Name':<25}{'Credits':>8}{'Score':>7}{'Grade':>7}{'Point':>8}")
     print("-" * 55)
@@ -125,6 +137,4 @@ def main():
     print(f"CGPA : {cgpa:.2f}")
     print(f"Class: {get_class(cgpa)}")
 
-
 main()
-
