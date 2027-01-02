@@ -19,6 +19,20 @@ def score_to_grade(score):
         return "F"
     else :
         return "Score not Accepted"
+    
+def score_to_cwa_grade(score):
+    if 80 <= score <= 100:
+        return "A"
+    elif 70 <= score <= 79.9:
+        return "B"
+    elif 60 <= score <= 69.9:
+        return "C"
+    elif 50 <= score <= 59.9:
+        return "D"
+    elif 0 <= score <= 49.9:
+        return "F"
+    else :
+        return "Score not Accepted"
 
 def get_whole_numbers(prompt, low, high):
     while True:
@@ -75,10 +89,10 @@ def flatten_courses(semesters):
         all_courses.extend(semester_courses)
     return all_courses
 
-def calculate_cgpa(semesters):
+def calculate_cgpa(semesters): 
     return calculate_gpa(flatten_courses(semesters))
 
-def calculate_cwa(courses):
+def calculate_cwa(courses): 
     total_credit = 0
     total_weighted_score = 0
     for course in courses:
@@ -101,7 +115,7 @@ def get_class(cgpa):
     elif cgpa >= 1.0:
         return "Pass"
     
-def get_cwa_class(cwa):
+def get_cwa_class(cwa): 
     if 80 <= cwa <= 100:
         return "First Class"
     elif 70 <= cwa <= 79.99:
@@ -113,19 +127,35 @@ def get_cwa_class(cwa):
     elif cwa < 50:
         return "Fail"
     
-def show_report(courses):
-    print(f"{'Course Name':<25}{'Credits':>8}{'Score':>7}{'Grade':>7}{'Point':>8}")
+def show_report(courses): 
+    print(f"{'Course Name':<25}{'Credits':>9}{'Mark (%)':>10}{'Grade':>7}{'Point':>8}")
     print("-" * 55)
     total_credits = 0
     for course in courses:
         grade = score_to_grade(course["Score"])
         grade_point = GRADE_POINTS[grade]
-        print(f"{course['Course Name']:<25}{course['Course Credit']:>8}{course['Score']:>7}{grade:>7}{grade_point:>8.1f}")
+        print(f"{course['Course Name']:<25}{course['Course Credit']:>9}{course['Score']:>10}{grade:>7}{grade_point:>8.1f}")
         total_credits += course["Course Credit"]
 
     print("-" * 55)
     print(f"{'Total credits':<25}{total_credits:>8}")
     print(f"{'GPA':<25}{calculate_gpa(courses):>8.2f}")
+
+def show_cwa_report(courses):
+    print(f"{'Course Name':<25}{'Credits':>9}{'Mark (%)':>10}{'Grade':>7}{'Weighted Mark':>15}")
+    print("-" * 66)
+    total_credits = 0
+    total_weighted = 0
+    for course in courses:
+        grade = score_to_cwa_grade(course["Score"])
+        total_credits += course["Course Credit"]
+        weighted = course["Course Credit"] * course["Score"]
+        total_weighted += weighted
+        print(f"{course['Course Name']:<25}{course['Course Credit']:>9}{course['Score']:>10}{grade:>7}{weighted:>15}")
+
+    print("-" * 66)
+    print(f"{'Total credits':<25}{total_credits:>9}")
+    print(f"{'CWA':<25}{calculate_cwa(courses):>12.2f}")
 
 def main():
     semesters = get_all_semesters()
